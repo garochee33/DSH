@@ -111,30 +111,6 @@ python3 scripts/ui-ux-search.py "<query>" --stack <framer-motion|gsap|r3f|spline
 
 - DB table `skill_registry` (auto-synced at app boot via `bootstrap/registry.ts`)
 
-## Protocol 14: PQC Key Management
-
-### Generation
-```bash
-python3 compute/crypto/pqc.py --generate
-# Creates ML-DSA-87 + ML-KEM-1024 keypairs at ~/.trinity-spore/keys/
-```
-
-### Storage
-- Private keys: `chmod 600`, never committed to git
-- Public keys: shared via mesh handshake (HMAC-authenticated channel)
-- Location: `~/.trinity-spore/keys/`
-
-### Rotation
-- Rotate signing keys every 90 days or on compromise suspicion
-- Old public keys retained in `keys/archive/` for signature verification
-- Rotation triggers re-registration with mesh peers via `mycelium-signal.sh --rekey`
-
-### Audit
-- `dome-check` verifies key permissions (600) and expiry
-- Missing or world-readable keys fail the protocol check
-
----
-
 ## Protocol 15: AMMA Healing Protocol
 
 ### Trigger conditions
@@ -154,7 +130,7 @@ python3 compute/crypto/pqc.py --generate
 ### Logging
 - All healing events logged to `logs/amma-healing.log`
 - Each entry includes: timestamp, meridian ID, pre/post health score, action taken, duration
-- Critical events (mitosis, manual) also emit to mesh via PQC-signed alert
+- Critical events (mitosis, manual) also emit to mesh as a signed alert
 
 ---
 
@@ -162,8 +138,8 @@ python3 compute/crypto/pqc.py --generate
 
 ### Pulse broadcast
 - Each node emits a frequency pulse every heartbeat cycle (default 60s)
-- Pulse payload: coherence score, phase vector, spectral peak, PQC signature
-- Broadcast via `scripts/mycelium-signal.sh` → `scripts/frequency-pulse.py`
+- Pulse payload: coherence score, phase vector, spectral peak, signature
+- Broadcast via `scripts/mycelium-signal.sh`
 
 ### Phase-lock
 - Nodes compare received phase vectors against local state

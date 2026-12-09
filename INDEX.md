@@ -198,11 +198,7 @@ Compute infrastructure, simulation, and quantum computing.
 | `compute/sim_3x3x3.py`              | 3×3×3 lattice simulation (E8/Mandelbulb; NumPy Kuramoto with **K_OPTIMAL** from Loihi/LAVA calibration — not `import lava` in root venv) |
 | `compute/quantum_dome/`             | QuantumDome compute framework                                                                                                            |
 | `compute/quantum_dome/__init__.py`  | Exports: QuantumDome (run, run_async, status, optimize)                                                                                  |
-| `compute/crypto/pqc.py`            | Post-Quantum Cryptography: ML-KEM-1024, ML-DSA-87, AES-256-GCM, SHA3-512 (NIST FIPS 203/204, Level 5)                                   |
-| `compute/crypto/zk_stark.py`       | zk-STARK proof system: Rescue hash over GF(2^61-1), FRI polynomial commitment, Fiat-Shamir — mesh node authentication                   |
-| `compute/mesh_node.py`             | Asyncio TCP mesh peer: zk-STARK authenticated handshake, heartbeat, broadcast, state_sync — multi-node P2P                              |
 | `compute/amma_monitor.py`          | AMMA Coherence Monitor: frequency_tune (>0.60), golden_needle (>0.40), mitosis (<0.40), solfeggio meridian healing — wired into run_sim  |
-| `scripts/frequency-pulse.py`       | E8 node harmonic pulse: runs Kuramoto+AMMA to convergence, ML-DSA signed, broadcast via mesh heartbeat                                   |
 | `compute/quantum_dome/core.py`      | Core quantum compute logic                                                                                                               |
 | `compute/quantum_dome/memory.py`    | Quantum memory management                                                                                                                |
 | `compute/quantum_dome/pool.py`      | Compute pool                                                                                                                             |

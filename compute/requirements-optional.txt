@@ -15,8 +15,3 @@ ripser>=0.6.4
 soundfile>=0.12.1
 sounddevice>=0.4.6
 
-# Post-quantum signing for the mesh frequency pulse (compute/crypto/pqc.py,
-# ML-DSA-87 / ML-KEM-1024). Without it the pulse is fail-closed by default.
-# Requires the liboqs C library + cmake to build the shared lib:
-#   macOS:  brew install cmake liboqs    (oqs builds a shared lib on first import)
-liboqs-python>=0.10.0

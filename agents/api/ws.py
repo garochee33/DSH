@@ -1,5 +1,5 @@
 """
-DSH WebSocket — real-time agent streaming with PQC auth
+DSH WebSocket — real-time agent streaming with HMAC-SHA3-256 token auth
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ _WS_SECRET = os.environ.get("DOME_WS_SECRET", os.environ.get("HUB_API_SECRET", "
 
 
 def _verify_token(token: str) -> bool:
-    """Verify WS auth token: HMAC-SHA3-256(secret, 'dome-ws-auth'). Quantum-resistant."""
+    """Verify WS auth token: HMAC-SHA3-256(secret, 'dome-ws-auth')."""
     if not _WS_SECRET:
         return True  # No secret configured = local-only mode (sovereign)
     expected = hmac.HMAC(_WS_SECRET.encode(), b"dome-ws-auth", hashlib.sha3_256).hexdigest()

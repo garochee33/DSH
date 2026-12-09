@@ -21,19 +21,8 @@
 - No extra communication for consensus — derived from DAG structure
 - Fault tolerance: f < n/3 Byzantine nodes
 
-### Zero-Knowledge Proofs
-- zk-STARKs: post-quantum secure, no trusted setup, ~100KB proofs
-- zk-SNARKs: 200-byte proofs, fast verify, NOT post-quantum
-- STARK-to-SNARK wrapping: best of both worlds
-- Recursive proofs: infinite composition via IVC
-
 ### Mesh Protocols
 - Yggdrasil: O(log n) routing table, spanning-tree, encrypted IPv6
 - I2P garlic routing: bundles messages, unidirectional tunnels
 - Greedy routing in metric space: O(1) forwarding decisions
 
-### ARM64 NEON for Crypto
-- NTT 31-34% speedup via vectorized butterfly operations
-- Barrett multiplication for modular arithmetic
-- 4-wide parallel: process 4 lattice coordinates simultaneously
-- q=3329 fits 16-bit → 8-wide SIMD for Kyber/Dilithium

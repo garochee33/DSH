@@ -38,7 +38,6 @@ skills:
   trinity-mirrors:           # high-value sovereign skills exposed from the mesh
     - neuromorphic_sync
     - frequency
-    - pqc_mesh_auth
     - stigmergic_routing
     - fractals
     - cognitive

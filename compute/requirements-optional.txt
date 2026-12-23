@@ -12,6 +12,6 @@ ripser>=0.6.4
 
 # Live voice capture/playback (agents/voice/loop.py — VoiceLoop).
 # soundfile bundles libsndfile; sounddevice needs PortAudio (bundled in mac/win wheels).
-soundfile>=0.12.1
+soundfile>=0.14.0
 sounddevice>=0.4.6
 

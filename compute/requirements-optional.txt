@@ -1,0 +1,17 @@
+# Optional backends for DSH. The codebase degrades gracefully when these are
+# so install only the extras you need.
+#
+#   pip install -r compute/requirements-optional.txt
+#
+# Some require system libraries / a build toolchain (notes below).
+
+# Persistent-homology TDA backend — enables the preemptive topology sensor in
+# runs; only the preemptive chimera-detection trigger is skipped.
+# Needs a C/C++ build toolchain (Xcode Command Line Tools on macOS).
+ripser>=0.6.4
+
+# Live voice capture/playback (agents/voice/loop.py — VoiceLoop).
+# soundfile bundles libsndfile; sounddevice needs PortAudio (bundled in mac/win wheels).
+soundfile>=0.12.1
+sounddevice>=0.4.6
+

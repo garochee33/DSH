@@ -1,0 +1,16 @@
+name: grok
+vendor: xAI
+display_name: "Grok"
+
+surfaces:
+  - grok-cli               # Grok Build, installed with: npm install -g @xai-official/grok
+  - registry               # agents/core/registry.py
+
+model:
+  env: XAI_MODEL           # current names: docs/user-guide/11-custom-models.md
+
+kb:
+  root: "agents/grok/"
+  docs:
+    - "agents/grok/README.md"
+    - "agents/grok/docs/user-guide/README.md"

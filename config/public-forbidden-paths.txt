@@ -1,0 +1,34 @@
+# Paths that must never be tracked in this repository (shell globs, repo-relative).
+# scripts/public_boundary.py enforces this list in CI and before each push.
+
+.env
+.env.local
+.audit/*
+db/*
+home/*
+models/*
+CLAUDE.md
+BUILD_STATUS.md
+*_REPORT.md
+*_AUDIT_*.md
+docs/architecture-audit-*
+docs/PUBLIC_PROD_HARDENING.md
+docs/TASKS_*
+kb/developer-context.md
+kb/trinity-unified-ai/*
+kb/skills/*-finance/*
+agents/trinity/*
+agents/Codex/skills/*/*-finance/*
+agents/grok/agent_id
+scripts/bootstrap-*-secrets.sh
+scripts/export-to-dsh.sh
+scripts/sync-keys-from-*
+
+# Third-party material that may not be redistributed.
+kb/claude/skills/docx/*
+kb/claude/skills/pdf/*
+kb/claude/skills/pptx/*
+kb/claude/skills/xlsx/*
+agents/grok/skills/*
+agents/grok/bundled/*
+agents/grok/vendor/*

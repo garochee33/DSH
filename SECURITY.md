@@ -5,12 +5,12 @@ first-class concern — not an afterthought.
 
 ## Supported versions
 
-DSH follows a rolling-release model. Only the latest `master` receives
+DSH follows a rolling-release model. Only the latest `main` receives
 security fixes. Earlier tags are frozen.
 
 | Version | Supported |
 |---------|-----------|
-| `master` (latest) | ✅ |
+| `main` (latest) | ✅ |
 | any tag `< latest` | ❌ |
 
 ## Reporting a vulnerability

@@ -47,7 +47,7 @@ source .venv/bin/activate
 pnpm lint
 pnpm typecheck
 
-# Skill + dep verification
+# Public boundary + safety check
 pnpm public:check
 
 # Full protocol + security check
@@ -55,7 +55,10 @@ bash scripts/dome-check.sh
 bash scripts/audit.sh
 ```
 
-All five must pass. CI will re-run them on your PR.
+All five must pass. CI re-runs lint, typecheck and
+`scripts/public_boundary.py` on your PR, and also runs the test suite
+(`python -m pytest -q`). `dome-check.sh` and `audit.sh` inspect your own
+machine, so they run locally only.
 
 ### 4. Commit message format
 

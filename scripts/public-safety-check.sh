@@ -210,11 +210,11 @@ forbidden_file_output="$(
     -g '!.git/*' -g '!node_modules/*' -g '!.venv/*' -g '!.audit/*' \
     | while IFS= read -r rel; do
         case "$rel" in
-          .env|*.env|.env.*|*.pem|*.key|*.p12|*.pfx|*.gpg|*_rsa|*_rsa.pub|secrets/*|credentials/*|.secrets*)
+          (.env|*.env|.env.*|*.pem|*.key|*.p12|*.pfx|*.gpg|*_rsa|*_rsa.pub|secrets/*|credentials/*|.secrets*)
             case "$rel" in
-              .env.example|.env.template)
+              (.env.example|.env.template)
                 ;;
-              *)
+              (*)
                 printf '%s\n' "$rel"
                 ;;
             esac
